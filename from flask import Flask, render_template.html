@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Friendship Arcade Universe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0; font-family: 'Inter', sans-serif; color: #fff;
+      background: linear-gradient(120deg,#0f1020,#171936);
+      animation: bgShift 15s infinite alternate;
+      overflow-x: hidden; cursor: crosshair;
+    }
+    @keyframes bgShift {
+      0% { background: linear-gradient(120deg,#0f1020,#171936); }
+      50% { background: linear-gradient(120deg,#171936,#7c5cff); }
+      100% { background: linear-gradient(120deg,#0f1020,#00d4ff); }
+    }
+    header {
+      text-align: center; padding: 40px;
+      font-size: 36px; font-weight: bold;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow { from {text-shadow:0 0 10px #7c5cff;} to {text-shadow:0 0 20px #00d4ff;} }
+    .story {
+      max-width: 800px; margin: auto; padding: 20px;
+      line-height: 1.6; font-size: 18px;
+      animation: fadeIn 2s ease;
+      border: 2px solid transparent;
+      border-image: linear-gradient(90deg,#7c5cff,#00d4ff) 1;
+      border-radius: 12px;
+    }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    .friends {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 40px;
+      position: relative;
+    }
+    .card {
+      background: rgba(255,255,255,0.1); padding: 20px; border-radius: 12px;
+      width: 150px; text-align: center; transition: transform 0.3s, background 0.3s;
+      animation: float 6s ease-in-out infinite;
+      position: relative;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-10px);} }
+    .card:hover { transform: scale(1.2) rotate(-3deg); background: rgba(0,212,255,0.3); }
+    .timeline {
+      margin: 60px auto; max-width: 600px; position: relative;
+    }
+    .progress {
+      height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px;
+      overflow: hidden; margin: 20px 0;
+    }
+    .progress-fill {
+      height: 100%; width: 0; background: linear-gradient(90deg,#7c5cff,#00d4ff);
+      animation: fillBar 6s forwards;
+    }
+    @keyframes fillBar { from {width:0;} to {width:100%;} }
+    .checkpoint {
+      background: #7c5cff; color: #fff; padding: 12px; border-radius: 20px;
+      margin: 20px 0; text-align: center; font-weight: bold;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%{transform:scale(1);} 50%{transform:scale(1.1);} 100%{transform:scale(1);} }
+    .energy {
+      margin: 40px auto; max-width: 600px; text-align: center;
+    }
+    .bar {
+      height: 20px; background: #222; border-radius: 10px; overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%; width: 0; background: linear-gradient(90deg,#00d4ff,#7c5cff);
+      animation: energyFill 8s forwards;
+    }
+    @keyframes energyFill { from {width:0;} to {width:100%;} }
+    footer {
+      text-align: center; padding: 20px; color: #9fb3c8;
+    }
+    /* Particle bursts */
+    .burst {
+      position: absolute; border-radius: 50%; background: #00d4ff;
+      width: 6px; height: 6px; pointer-events: none;
+      animation: explode 0.6s forwards;
+    }
+    @keyframes explode {
+      from { transform: scale(1); opacity:1; }
+      to { transform: scale(3); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+  <header>🌌 Friendship Arcade Universe 🌌</header>
+  <div class="story">
+    <p>We met in Grade 6, sharing lunch and laughter. By Grade 9, we had built a bond that feels unbreakable.</p>
+    <p>We play, we go outside, and we talk about PC games all day — especially Hayu, Leul G, and Leul A.</p>
+    <p>Our friendship is more than moments. It’s a journey we’re still writing together.</p>
+  </div>
+  <div class="friends">
+    <div class="card">Hayu</div>
+    <div class="card">Sami</div>
+    <div class="card">Leul G</div>
+    <div class="card">Leul A</div>
+    <div class="card">Yeabsira</div>
+    <div class="card">Zekariyas</div>
+  </div>
+  <div class="timeline">
+    <div class="progress"><div class="progress-fill"></div></div>
+    <div class="checkpoint">🎒 Grade 6 — First Lunch Together</div>
+    <div class="checkpoint">🎮 Grade 7-8 — Games, Adventures, Laughter</div>
+    <div class="checkpoint">🚀 Grade 9 — Stronger Than Ever</div>
+  </div>
+  <div class="energy">
+    <h3>Friendship Energy Bar ⚡</h3>
+    <div class="bar"><div class="bar-fill"></div></div>
+  </div>
+  <footer>Grade 6 ➝ Grade 9 ➝ Forever Friends</footer>
+  <script>
+    // Mouse trail particles
+    document.addEventListener("mousemove", e => {
+      const trail = document.createElement("div");
+      trail.className = "burst";
+      trail.style.left = e.pageX + "px";
+      trail.style.top = e.pageY + "px";
+      document.body.appendChild(trail);
+      setTimeout(()=>trail.remove(),600);
+    });
+
+    // Hover burst on cards
+    document.querySelectorAll(".card").forEach(card=>{
+      card.addEventListener("mouseenter", e=>{
+        for(let i=0;i<6;i++){
+          const burst=document.createElement("div");
+          burst.className="burst";
+          burst.style.left=(card.offsetLeft+Math.random()*card.offsetWidth)+"px";
+          burst.style.top=(card.offsetTop+Math.random()*card.offsetHeight)+"px";
+          document.body.appendChild(burst);
+          setTimeout(()=>burst.remove(),600);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
